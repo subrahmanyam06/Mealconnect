@@ -38,8 +38,6 @@ function FoodDetails() {
         <div className="container">
             <h2>{food.foodName}</h2>
 
-            <img className="detailimg" src={food.image} alt={food.foodName} />
-
             <div className="detailsbox">
                 <p><b>Description:</b> {food.description}</p>
                 <p><b>Food Type:</b> {food.foodType}</p>

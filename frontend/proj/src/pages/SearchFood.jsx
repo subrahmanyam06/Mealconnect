@@ -46,7 +46,6 @@ function SearchFood() {
                 {filteredFoods.length > 0 ? (
                     filteredFoods.map((item) => (
                         <div className="card" key={item._id}>
-                            <img src={item.image} alt={item.foodName} />
                             <h3>{item.foodName}</h3>
                             <p>{item.foodType}</p>
                             <p>{item.quantity}</p>

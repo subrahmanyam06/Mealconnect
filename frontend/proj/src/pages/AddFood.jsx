@@ -10,7 +10,6 @@ function AddFood() {
         city: "",
         address: "",
         phone: "",
-        image: "",
         validUntil: ""
     });
 
@@ -33,7 +32,6 @@ function AddFood() {
                 city: "",
                 address: "",
                 phone: "",
-                image: "",
                 validUntil: ""
             });
         } catch (error) {
@@ -104,15 +102,6 @@ function AddFood() {
                     name="phone"
                     placeholder="Phone Number"
                     value={form.phone}
-                    onChange={change}
-                    required
-                />
-
-                <input
-                    type="text"
-                    name="image"
-                    placeholder="Image URL"
-                    value={form.image}
                     onChange={change}
                     required
                 />

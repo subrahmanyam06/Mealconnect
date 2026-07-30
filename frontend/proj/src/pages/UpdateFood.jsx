@@ -14,7 +14,6 @@ function UpdateFood() {
         city: "",
         address: "",
         phone: "",
-        image: "",
         validUntil: ""
     });
 
@@ -110,15 +109,6 @@ function UpdateFood() {
                     name="phone"
                     placeholder="Phone Number"
                     value={form.phone}
-                    onChange={change}
-                    required
-                />
-
-                <input
-                    type="text"
-                    name="image"
-                    placeholder="Image URL"
-                    value={form.image}
                     onChange={change}
                     required
                 />

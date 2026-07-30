@@ -36,10 +36,6 @@ const foods = new mongoose.Schema(
             required: true,
             trim: true
         },
-        image: {
-            type: String,
-            required: true
-        },
         validUntil: {
             type: String,
             required: true
