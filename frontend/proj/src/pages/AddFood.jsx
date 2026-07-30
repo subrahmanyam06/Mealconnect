@@ -10,11 +10,23 @@ function AddFood() {
         city: "",
         address: "",
         phone: "",
+        image: "",
         validUntil: ""
     });
 
     const change = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
+    };
+
+    const handleImageUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setForm((prev) => ({ ...prev, image: reader.result }));
+            };
+            reader.readAsDataURL(file);
+        }
     };
 
     const submit = async (e) => {
@@ -32,6 +44,7 @@ function AddFood() {
                 city: "",
                 address: "",
                 phone: "",
+                image: "",
                 validUntil: ""
             });
         } catch (error) {
@@ -105,6 +118,20 @@ function AddFood() {
                     onChange={change}
                     required
                 />
+
+                <div className="file-input-group">
+                    <label style={{ display: "block", marginBottom: "5px", fontWeight: "bold" }}>Upload Food Image:</label>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                    />
+                    {form.image && (
+                        <div style={{ marginTop: "10px" }}>
+                            <img src={form.image} alt="Preview" style={{ maxWidth: "150px", maxHeight: "150px", borderRadius: "8px" }} />
+                        </div>
+                    )}
+                </div>
 
                 <input
                     type="text"
